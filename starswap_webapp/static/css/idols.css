@@ -1,0 +1,67 @@
+/* Idol grid */
+.idol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.idol-card {
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid rgba(30, 64, 175, 0.7);
+  box-shadow: var(--shadow-soft);
+  padding: 0.95rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.idol-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px rgba(59, 130, 246, 0.9);
+}
+
+.idol-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.idol-initial {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(
+    in srgb,
+    var(--idol-color, #1f2937) 75%,
+    #020617 25%
+  );
+  color: #f9fafb;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.idol-name {
+  font-weight: 700;
+}
+
+.idol-group {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.idol-bio {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0.2rem 0 0.7rem;
+  line-height: 1.4;
+}
+
+.idol-chip-footer {
+  display: flex;
+  justify-content: flex-start;
+}

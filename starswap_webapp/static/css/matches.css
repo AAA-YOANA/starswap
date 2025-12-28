@@ -1,0 +1,45 @@
+/* Matches page grid */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.match-card {
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid rgba(30, 64, 175, 0.7);
+  box-shadow: var(--shadow-soft);
+  padding: 0.9rem 1rem;
+}
+
+.match-card h2 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(30, 64, 175, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.match-lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.match-card h3 {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0.2rem;
+  color: var(--text-main);
+}
+
+.match-card ul {
+  padding-left: 1.1rem;
+  margin: 0.1rem 0 0.2rem;
+}
+
+.match-card li {
+  font-size: 0.9rem;
+  margin-bottom: 0.1rem;
+  color: var(--text-muted);
+}

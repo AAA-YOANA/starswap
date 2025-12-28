@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}My dashboard · StarSwap{% endblock %}
+
+{% block content %}
+<section class="section">
+  <header class="section-header">
+    <h1 class="section-title">
+      Hi, {{ current_user.username }} 👋
+    </h1>
+    <p class="section-subtitle">
+      A quick snapshot of your collection and how ready you are
+      for your next photocard trade night.
+    </p>
+  </header>
+
+  <div class="section-grid">
+    <article class="stat-card">
+      <h2>My collection</h2>
+      <dl class="stat-list">
+        <div>
+          <dt>Owned cards</dt>
+          <dd>{{ stats.have }}</dd>
+        </div>
+        <div>
+          <dt>Wishlist cards</dt>
+          <dd>{{ stats.want }}</dd>
+        </div>
+        <div>
+          <dt>Tradeable cards</dt>
+          <dd>{{ stats.trade }}</dd>
+        </div>
+      </dl>
+      <p class="muted small">
+        Tip: open an idol page and use the
+        <strong>"I have it"</strong> /
+        <strong>"I want it"</strong> / <strong>"Tradeable"</strong>
+        buttons to keep this overview up to date.
+      </p>
+    </article>
+
+    <article class="stat-card">
+      <h2>Quick links</h2>
+      <ul class="link-list">
+        <li><a href="{{ url_for('idols') }}">Browse all idols</a></li>
+        <li><a href="{{ url_for('matches') }}">View all trade matches</a></li>
+      </ul>
+      <p class="muted small">
+        These links are keyboard navigable; you can use the Tab key
+        to move focus and Enter to activate them.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <header class="section-header">
+    <h2 class="section-title">Trade highlights</h2>
+    <p class="section-subtitle">
+      StarSwap analyses everyone’s wishlists and trade flags and
+      surfaces fans who might be a good match for you.
+    </p>
+  </header>
+
+  {% if not matches %}
+    <p class="muted">
+      No matches yet. Try marking some photocards as both
+      <strong>"have"</strong> and <strong>"want"</strong>
+      to unlock this view.
+    </p>
+  {% else %}
+    <div class="match-grid">
+      {% for item in matches %}
+        <article class="match-card">
+          <h3>{{ item.user.username }}</h3>
+
+          <div class="match-lines">
+            {% if item.offer_to_other %}
+              <div>
+                <h4>You could offer</h4>
+                <ul>
+                  {% for card in item.offer_to_other %}
+                    <li>
+                      {{ card.idol.name }} · {{ card.code }}
+                      {% if card.era %} ({{ card.era }}){% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+
+            {% if item.offer_to_me %}
+              <div>
+                <h4>They could offer</h4>
+                <ul>
+                  {% for card in item.offer_to_me %}
+                    <li>
+                      {{ card.idol.name }} · {{ card.code }}
+                      {% if card.era %} ({{ card.era }}){% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

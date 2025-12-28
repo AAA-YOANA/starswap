@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Log in · StarSwap{% endblock %}
+
+{% block content %}
+<section class="section section-narrow">
+  <header class="section-header">
+    <h1 class="section-title">Log in</h1>
+    <p class="section-subtitle">
+      Welcome back! Use your username or email address and password.
+    </p>
+  </header>
+
+  <form method="post" class="auth-card" aria-describedby="login-help">
+    <div class="field">
+      <label for="login">Username or email</label>
+      <input
+        type="text"
+        id="login"
+        name="login"
+        required
+        autocomplete="username"
+      >
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        autocomplete="current-password"
+      >
+    </div>
+
+    <p id="login-help" class="muted small">
+      This demo site does not send real emails or reset passwords.
+    </p>
+
+    <button type="submit" class="btn btn-primary">Log in</button>
+
+    <p class="muted small">
+      No account yet?
+      <a href="{{ url_for('register') }}">Sign up here</a>.
+    </p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ idol.name }} · StarSwap{% endblock %}
+
+{% block content %}
+<section class="section">
+  <header class="section-header">
+    <h1 class="section-title">{{ idol.name }}</h1>
+    <p class="section-subtitle">
+      {% if idol.group_name %}
+        {{ idol.group_name }} ·
+      {% endif %}
+      Photocards you can track, cherish and trade.
+    </p>
+  </header>
+
+  {% if idol.bio %}
+    <div class="idol-detail-bio">
+      {{ idol.bio }}
+    </div>
+  {% endif %}
+
+  <div class="card-grid" aria-label="Photocards for this idol">
+    {% for card in cards %}
+      {% set uc = status_map.get(card.id) if status_map else None %}
+      {% set status = uc.status if uc else None %}
+      {% set for_trade = uc.for_trade if uc else False %}
+
+      <article class="pcard" data-card-id="{{ card.id }}">
+        <div
+          class="pcard-header"
+          style="--idol-color: {{ idol.main_color or '#22c55e' }}"
+        >
+          <div class="pcard-code">{{ card.code }}</div>
+          {% if card.rarity %}
+            <span class="chip chip-soft">{{ card.rarity }}</span>
+          {% endif %}
+        </div>
+
+        <div class="pcard-body">
+          {% if card.era %}
+            <div class="pcard-line">{{ card.era }}</div>
+          {% endif %}
+          {% if card.version %}
+            <div class="pcard-line muted">{{ card.version }}</div>
+          {% endif %}
+          {% if card.description %}
+            <p class="pcard-desc">{{ card.description }}</p>
+          {% endif %}
+        </div>
+
+        {% if current_user.is_authenticated %}
+          <div
+            class="pcard-actions"
+            role="group"
+            aria-label="Update my status for this card"
+          >
+            <button
+              type="button"
+              class="btn-pill js-card-toggle{% if status == 'have' %} is-on{% endif %}"
+              data-action="have"
+              aria-pressed="{{ 'true' if status == 'have' else 'false' }}"
+            >
+              I have it
+            </button>
+
+            <button
+              type="button"
+              class="btn-pill js-card-toggle{% if status == 'want' %} is-on{% endif %}"
+              data-action="want"
+              aria-pressed="{{ 'true' if status == 'want' else 'false' }}"
+            >
+              I want it
+            </button>
+
+            <button
+              type="button"
+              class="btn-pill js-card-toggle{% if for_trade %} is-on{% endif %}"
+              data-action="trade"
+              {% if status != 'have' %}disabled{% endif %}
+              aria-pressed="{{ 'true' if for_trade else 'false' }}"
+            >
+              Tradeable
+            </button>
+          </div>
+        {% else %}
+          <p class="pcard-login-hint">
+            <a href="{{ url_for('login') }}">Log in</a>
+            to mark this card in your collection.
+          </p>
+        {% endif %}
+      </article>
+    {% else %}
+      <p>No cards yet for this idol.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

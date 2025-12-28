@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Trade matches · StarSwap{% endblock %}
+
+{% block content %}
+<section class="section">
+  <header class="section-header">
+    <h1 class="section-title">All matches</h1>
+    <p class="section-subtitle">
+      Full list of fans who might be a trading match for you, based
+      on your "have", "want" and "tradeable" settings.
+    </p>
+  </header>
+
+  {% if not matches %}
+    <p class="muted">
+      No matches yet. When your collection grows, come back to this
+      page to see potential trade partners.
+    </p>
+  {% else %}
+    <div class="match-grid">
+      {% for item in matches %}
+        <article class="match-card">
+          <h2>{{ item.user.username }}</h2>
+
+          <div class="match-lines">
+            {% if item.offer_to_other %}
+              <div>
+                <h3>You could offer</h3>
+                <ul>
+                  {% for card in item.offer_to_other %}
+                    <li>
+                      {{ card.idol.name }} · {{ card.code }}
+                      {% if card.era %} ({{ card.era }}){% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+
+            {% if item.offer_to_me %}
+              <div>
+                <h3>They could offer</h3>
+                <ul>
+                  {% for card in item.offer_to_me %}
+                    <li>
+                      {{ card.idol.name }} · {{ card.code }}
+                      {% if card.era %} ({{ card.era }}){% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Idols · StarSwap{% endblock %}
+
+{% block content %}
+<section class="section">
+  <header class="section-header">
+    <h1 class="section-title">Idols</h1>
+    <p class="section-subtitle">
+      Click an idol to see their photocards and update your own
+      collection status.
+    </p>
+  </header>
+
+  <div class="idol-grid">
+    {% for idol in idols %}
+      <a
+        href="{{ url_for('idol_detail', idol_id=idol.id) }}"
+        class="idol-card"
+        style="--idol-color: {{ idol.main_color or '#22c55e' }}"
+      >
+        <div class="idol-card-header">
+          <div class="idol-initial">
+            {{ idol.name[0] | upper }}
+          </div>
+          <div class="idol-meta">
+            <div class="idol-name">{{ idol.name }}</div>
+            {% if idol.group_name %}
+              <div class="idol-group">{{ idol.group_name }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if idol.bio %}
+          <p class="idol-bio">
+            {{ idol.bio }}
+          </p>
+        {% endif %}
+
+        <div class="idol-chip-footer">
+          <span class="chip">Cards: {{ idol.cards | length }}</span>
+        </div>
+      </a>
+    {% else %}
+      <p>
+        No idols yet. Run
+        <code>flask init-db</code>
+        in your terminal to seed some sample data.
+      </p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

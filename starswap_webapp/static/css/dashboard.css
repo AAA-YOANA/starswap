@@ -1,0 +1,84 @@
+/* Dashboard stats */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+
+.stat-card {
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  padding: 1.1rem 1.2rem;
+}
+
+.stat-list {
+  margin: 0;
+}
+
+.stat-list > div {
+  margin-bottom: 0.3rem;
+}
+
+.stat-list dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-list dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-list li + li {
+  margin-top: 0.3rem;
+}
+
+.link-list a {
+  color: #bfdbfe;
+  text-decoration: underline;
+}
+
+/* Matches in dashboard */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.match-card {
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid rgba(30, 64, 175, 0.7);
+  box-shadow: var(--shadow-soft);
+  padding: 0.9rem 1rem;
+}
+
+.match-lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.4rem;
+}
+
+.match-card h3 {
+  margin-top: 0;
+  color: var(--accent-strong);
+}
+
+.match-card ul {
+  padding-left: 1.1rem;
+  margin: 0.1rem 0 0.2rem;
+}
+
+.match-card li {
+  font-size: 0.9rem;
+  margin-bottom: 0.1rem;
+}

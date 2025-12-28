@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}StarSwap · Cozy Photocard Trading{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-main">
+    <h1 class="hero-title">
+      Keep your
+      <span class="accent-pink">photocards</span>
+      and
+      <span class="accent-blue">trades</span>
+      in one tiny galaxy.
+    </h1>
+
+    <p class="hero-subtitle">
+      StarSwap helps you track what you already own, what you are still
+      chasing, and which fans might be a good match for your next trade.
+    </p>
+
+    <div class="hero-actions">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+          Go to my dashboard
+        </a>
+      {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">
+          Start my collection
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-ghost">
+          I already have an account
+        </a>
+      {% endif %}
+    </div>
+
+    <dl class="hero-stats" aria-label="Site statistics">
+      {% if current_user.is_authenticated %}
+        <!-- 已登录用户显示个人统计数据 -->
+        <div class="stat-item">
+          <dt>My Idols</dt>
+          <dd>{{ user_stats.my_idols }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>My Cards</dt>
+          <dd>{{ user_stats.my_cards }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>For Trade</dt>
+          <dd>{{ user_stats.for_trade }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Matches</dt>
+          <dd>{{ user_stats.my_matches }}</dd>
+        </div>
+      {% else %}
+        <!-- 未登录用户显示平台统计数据 -->
+        <div class="stat-item">
+          <dt>Idols</dt>
+          <dd>{{ platform_stats.total_idols }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Photocards</dt>
+          <dd>{{ platform_stats.total_cards }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Fans</dt>
+          <dd>{{ platform_stats.total_users }}</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Matches Made</dt>
+          <dd>{{ platform_stats.total_matches }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+  </div>
+
+  <div class="hero-side" aria-hidden="true">
+    <div class="hero-orbit">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+      <div class="hero-card-grid">
+        {% for idol in idols %}
+          <article
+            class="idol-chip"
+            style="--idol-color: {{ idol.main_color or '#22c55e' }}"
+          >
+            <div class="idol-chip-name">{{ idol.name }}</div>
+            {% if idol.group_name %}
+              <div class="idol-chip-group">{{ idol.group_name }}</div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <header class="section-header">
+    <h2 class="section-title">How it works</h2>
+    <p class="section-subtitle">
+      A simple three‑step journey from messy binder photos to a clear
+      overview of your collection and trade options.
+    </p>
+  </header>
+
+  <div class="section-grid">
+    <article class="step-card">
+      <h3>1 · Mark your cards</h3>
+      <p>
+        Browse the idol pages and mark photocards as
+        <strong>"I have it"</strong> or
+        <strong>"I want it"</strong>.
+      </p>
+    </article>
+
+    <article class="step-card">
+      <h3>2 · Toggle tradeable cards</h3>
+      <p>
+        For cards you are happy to trade away, flip the
+        <strong>"Tradeable"</strong> toggle. StarSwap will quietly
+        remember this for you.
+      </p>
+    </article>
+
+    <article class="step-card">
+      <h3>3 · Check your matches</h3>
+      <p>
+        The site compares your list with other users and highlights
+        potential trade partners where both of you benefit.
+      </p>
+    </article>
+  </div>
+</section>
+{% endblock %}
